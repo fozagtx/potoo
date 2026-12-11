@@ -1,0 +1,36 @@
+"use client"
+
+import { ArrowUpRight } from "lucide-react"
+import { formatEther } from "viem"
+import { useAccount, useBalance } from "wagmi"
+import { baseSepolia } from "wagmi/chains"
+
+import { WalletGate } from "@/components/wallet/wallet-gate"
+
+/** The connected wallet, its gas balance, and whatever the app adds below. */
+export function WalletCard({ reason, children }: { reason: string; children?: React.ReactNode }) {
+  const { address } = useAccount()
+  const balance = useBalance({ address, chainId: baseSepolia.id })
+  const eth = balance.data ? Number(formatEther(balance.data.value)) : undefined
+  return (
+    <WalletGate reason={reason}>
+      <div className="rounded-2xl border border-border bg-card p-6">
+        <p className="text-sm text-muted">Gas on Base Sepolia</p>
+        <p className="mt-1 font-display text-4xl font-semibold tracking-tight tabular-nums">
+          {eth !== undefined ? `${eth.toFixed(4)} ETH` : balance.isError ? "Can't be read" : "Loading"}
+        </p>
+        {eth === 0 && <p className="mt-2 text-[15px] text-muted">You need a little test ETH to pay for transactions.</p>}
+        <a
+          href={`${baseSepolia.blockExplorers.default.url}/address/${address}`}
+          target="_blank"
+          rel="noreferrer"
+          className="mt-3 inline-flex min-h-11 items-center gap-1 text-[15px] font-medium underline decoration-outline underline-offset-4 hover:decoration-ink"
+        >
+          View wallet on Basescan
+          <ArrowUpRight className="size-4" aria-hidden="true" />
+        </a>
+        {children && <div className="mt-4 border-t border-border pt-4">{children}</div>}
+      </div>
+    </WalletGate>
+  )
+}
