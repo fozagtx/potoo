@@ -1,7 +1,12 @@
+import Link from "next/link"
+
 import { Wordmark } from "@/components/brand/mark"
+import { Closing } from "@/components/landing/closing"
+import { Example } from "@/components/landing/example"
 import { Hero } from "@/components/landing/hero"
 import { MotionRoot } from "@/components/landing/motion-root"
 import { Nav } from "@/components/landing/nav"
+import { buttonVariants } from "@/components/ui/button"
 import { getQuotes } from "@/lib/stocks"
 
 const rules = [
@@ -12,10 +17,18 @@ const rules = [
   { when: "Just before the open", then: "Get back in position for the day." },
 ]
 
+// From the recording in data/night-2026-12-07.json with the default limits. /app/replay plays the same night.
+const weekend = [
+  { label: "Friday, 4:00 pm", text: "The stock market closes. Potoo gives the price more room.", value: "$285.61" },
+  { label: "Friday, 6:10 pm", text: "The pool drops well below the official $282.32. Potoo takes your money out.", value: "$277.89" },
+  { label: "Saturday and Sunday", text: "The market is shut. Your money waits outside the pool.", value: "Out" },
+  { label: "Monday, 9:30 am", text: "The market opens. Potoo puts your money back to work.", value: "$290.45" },
+]
+
 const limits = [
-  { title: "You set the limits", body: "Choose how much Potoo may use, and how far the pool may be from the official price. It starts with one stock, Alphabet." },
+  { title: "You set the limits", body: "Choose how much Potoo may use and how far the price may drift before it pulls out. It starts with one stock, Alphabet." },
   { title: "Only you can withdraw", body: "Potoo can put your money in the pool and take it out. It can't send it anywhere else." },
-  { title: "You get a report", body: "In the morning, read what it did and why." },
+  { title: "You wake up to a report", body: "Read what it did overnight and why, in plain words." },
 ]
 
 export default async function Page() {
@@ -26,8 +39,8 @@ export default async function Page() {
       <main>
         <Hero quotes={quotes} />
         <section id="night" className="mx-auto w-full max-w-[1312px] scroll-mt-8 px-4 py-24 sm:px-6">
-          <h2 className="text-5xl font-semibold sm:text-6xl">Five rules until morning</h2>
-          <p className="mt-6 max-w-xl text-[17px] text-muted">Stock trading pools never close, but you have to sleep. Potoo checks the price every five minutes and follows the same five rules each time.</p>
+          <h2 className="text-5xl font-semibold sm:text-6xl">You sleep. It checks every five minutes.</h2>
+          <p className="mt-6 max-w-xl text-[17px] text-muted">Trading pools stay open all night and all weekend. Potoo follows the same five rules every time it looks.</p>
           <dl className="mt-12 divide-y divide-border border-t border-ink">
             {rules.map((r) => (
               <div key={r.when} className="grid gap-1 py-6 md:grid-cols-2 md:gap-10">
@@ -37,8 +50,18 @@ export default async function Page() {
             ))}
           </dl>
         </section>
+        <Example
+          title="What it would have done on a real weekend"
+          body="Real Alphabet prices from 4 to 7 December, run through Potoo's rules. While you were at dinner on Friday, it was already out."
+          rows={weekend}
+          note="Prices are from the trading pool. This is a replay, not a trade Potoo made."
+        >
+          <Link href="/app/replay" className={buttonVariants({ variant: "neutral", className: "mt-8" })}>
+            Replay the weekend
+          </Link>
+        </Example>
         <section id="limits" className="mx-auto grid w-full max-w-[1312px] scroll-mt-8 gap-12 px-4 pb-24 sm:px-6 lg:grid-cols-2">
-          <h2 className="text-5xl font-semibold sm:text-6xl">What Potoo can do with your money</h2>
+          <h2 className="text-5xl font-semibold sm:text-6xl">You stay in charge</h2>
           <dl className="divide-y divide-border border-y border-border">
             {limits.map((p) => (
               <div key={p.title} className="py-6">
@@ -48,6 +71,7 @@ export default async function Page() {
             ))}
           </dl>
         </section>
+        <Closing title="Go to sleep. Potoo is up." body="It runs on a test network with free test money, so you can try a night without risking a cent." />
       </main>
       <footer className="mx-auto flex w-full max-w-[1312px] flex-wrap items-center justify-between gap-4 border-t border-border px-4 py-8 text-sm text-muted sm:px-6">
         <Wordmark className="text-xl text-ink" />
