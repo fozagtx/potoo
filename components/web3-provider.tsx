@@ -10,7 +10,7 @@ import { APP_NAME } from "@/components/app-shell/nav-items"
 import { Mark } from "@/components/brand/mark"
 import { wagmiConfig } from "@/lib/wagmi"
 
-/** Sign in with email, Google or a wallet. Anyone without a wallet gets one when they sign in. */
+/** Sign in with email. Everyone gets a wallet when they first sign in. */
 export function Web3Provider({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(() => new QueryClient())
   return (
@@ -22,10 +22,9 @@ export function Web3Provider({ children }: { children: React.ReactNode }) {
           accentColor: "#111110",
           logo: <Mark className="mx-auto size-14" />,
           landingHeader: `Sign in to ${APP_NAME}`,
-          showWalletLoginFirst: false,
         },
-        loginMethods: ["email", "google", "wallet"],
-        embeddedWallets: { ethereum: { createOnLogin: "users-without-wallets" } },
+        loginMethods: ["email"],
+        embeddedWallets: { ethereum: { createOnLogin: "all-users" } },
         defaultChain: baseSepolia,
         supportedChains: [baseSepolia],
       }}

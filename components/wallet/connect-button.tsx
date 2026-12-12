@@ -68,7 +68,7 @@ function AccountButton({ address, size, className }: Props & { address: string }
   const { user, logout } = usePrivy()
   const [open, setOpen] = useState(false)
   const [copied, setCopied] = useState(false)
-  const name = user?.email?.address ?? user?.google?.email
+  const name = user?.email?.address
   return (
     <>
       <Button variant="neutral" size={size} className={className} onClick={() => setOpen(true)} aria-label={`Account ${address}`}>
