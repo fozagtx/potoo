@@ -110,3 +110,5 @@ FORK=1 bun run contracts:test   # also opens and closes a position on a fork of 
 | `app`, `components`, `lib` | Next.js app |
 
 The interface components are adapted from [ChogQuest](https://github.com/fozagtx/ChogQuest), an earlier project of mine.
+
+The landing page grids and cards are adapted from [VengeanceUI](https://github.com/Ashutoshx7/VengeanceUI) (MIT).
