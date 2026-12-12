@@ -124,6 +124,12 @@ describe("report text", () => {
     expect((await writeReport(report, { ANTHROPIC_API_KEY: "b" }, spy)).moves).toEqual([{ at: NOW, text: "The pool ran ahead, so Potoo left." }])
     expect(urls).toEqual(["https://inference-api.openserv.ai/v1/messages", "https://llm.bankr.bot/v1/messages", "https://api.anthropic.com/v1/messages"])
   })
+  test("asks once more after a bad answer", async () => {
+    let calls = 0
+    const flaky = async () => (++calls === 1 ? Response.json({ content: [{ type: "thinking" }], stop_reason: "max_tokens" }) : reply(good)())
+    expect((await writeReport(report, { SERV_API_KEY: "s" }, flaky)).summary).toBe("Potoo stepped aside.")
+    expect(calls).toBe(2)
+  })
   test.each([
     ["a number", reply(JSON.stringify({ summary: "You made $12.", moves: ["ok"] }))],
     ["a missing move", reply(JSON.stringify({ summary: "Fine.", moves: [] }))],
