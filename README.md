@@ -2,6 +2,8 @@
 
 Potoo pulls your money out of a stock trading pool when the price goes wrong, even at 3am on a Sunday.
 
+**Try it:** https://getpotoo.vercel.app
+
 ## An example
 
 1. On Friday you put $1,000 into a trading pool for Alphabet (Google) stock. Other people trade against your money and you earn a small fee each time.
