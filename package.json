@@ -22,6 +22,7 @@
     "connectkit": "1.9.2",
     "drizzle-orm": "^0.45.4",
     "html-to-image": "^1.11.13",
+    "lenis": "^1.3.30",
     "lucide-react": "^1.61.0",
     "motion": "^14.6.0",
     "next": "16.5.1",

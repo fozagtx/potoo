@@ -1,0 +1,21 @@
+name: Run the agent
+
+on:
+  schedule:
+    - cron: "*/5 * * * *"
+  workflow_dispatch:
+
+concurrency: agent
+permissions: {}
+
+jobs:
+  run:
+    # Does nothing until the AGENT_URL variable is set on this repository.
+    if: vars.AGENT_URL != ''
+    runs-on: ubuntu-latest
+    timeout-minutes: 6
+    steps:
+      - run: curl --fail-with-body --silent --show-error --max-time 300 -X POST -H "Authorization: Bearer $CRON_SECRET" "$AGENT_URL"
+        env:
+          AGENT_URL: ${{ vars.AGENT_URL }}
+          CRON_SECRET: ${{ secrets.CRON_SECRET }}

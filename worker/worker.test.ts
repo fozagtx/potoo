@@ -116,12 +116,13 @@ describe("report text", () => {
   const good = JSON.stringify({ summary: "Potoo stepped aside.", moves: ["The pool ran ahead, so Potoo left."] })
 
   test("uses templates without a key", async () => expect((await writeReport(report, {})).writtenBy).toBe("template"))
-  test("prefers Bankr, then Anthropic", async () => {
+  test("prefers OpenServ, then Bankr, then Anthropic", async () => {
     const urls: string[] = []
     const spy = async (url: string) => (urls.push(url), Response.json({ content: [{ type: "text", text: good }] }))
+    expect((await writeReport(report, { SERV_API_KEY: "s", BANKR_API_KEY: "a" }, spy)).writtenBy).toBe("OpenServ SERV Reasoning API")
     expect((await writeReport(report, { BANKR_API_KEY: "a", ANTHROPIC_API_KEY: "b" }, spy)).writtenBy).toBe("Bankr LLM Gateway")
     expect((await writeReport(report, { ANTHROPIC_API_KEY: "b" }, spy)).moves).toEqual([{ at: NOW, text: "The pool ran ahead, so Potoo left." }])
-    expect(urls).toEqual(["https://llm.bankr.bot/v1/messages", "https://api.anthropic.com/v1/messages"])
+    expect(urls).toEqual(["https://inference-api.openserv.ai/v1/messages", "https://llm.bankr.bot/v1/messages", "https://api.anthropic.com/v1/messages"])
   })
   test.each([
     ["a number", reply(JSON.stringify({ summary: "You made $12.", moves: ["ok"] }))],

@@ -22,7 +22,7 @@ export default async function Page() {
   const quotes = await getQuotes()
   return (
     <MotionRoot>
-      <Nav links={[{ href: "#night", label: "How it works" }, { href: "#limits", label: "Who controls it" }]} />
+      <Nav links={[{ href: "#night", label: "How it works" }, { href: "#limits", label: "Your money" }]} />
       <main>
         <Hero quotes={quotes} />
         <section id="night" className="mx-auto w-full max-w-[1312px] scroll-mt-8 px-4 py-24 sm:px-6">
@@ -38,7 +38,7 @@ export default async function Page() {
           </dl>
         </section>
         <section id="limits" className="mx-auto grid w-full max-w-[1312px] scroll-mt-8 gap-12 px-4 pb-24 sm:px-6 lg:grid-cols-2">
-          <h2 className="text-5xl font-semibold sm:text-6xl">You hold the keys</h2>
+          <h2 className="text-5xl font-semibold sm:text-6xl">What Potoo can do with your money</h2>
           <dl className="divide-y divide-border border-y border-border">
             {limits.map((p) => (
               <div key={p.title} className="py-6">

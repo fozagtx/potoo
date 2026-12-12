@@ -19,7 +19,7 @@ export function Hero({ quotes }: { quotes: Quote[] | null }) {
   return (
     <HeroFrame title={["Awake while", "markets sleep"]} lede="Potoo pulls your money out of a stock trading pool when the price goes wrong, even at 3am on a Sunday." stickers={stickers} stage={<MarketTable quotes={quotes} />}>
       <Link href="/app" className={buttonVariants({ size: "lg" })}>
-        Open dashboard
+        Try it free
       </Link>
     </HeroFrame>
   )

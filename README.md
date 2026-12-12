@@ -32,7 +32,7 @@ Not yet. Potoo runs on Base Sepolia, a test network where the money is free and 
 | A stock split or dividend is coming | Takes your money out and stays out |
 | Just before the market opens | Gets back in position for the day |
 
-The rules are plain code: the same situation always gets the same decision. An AI model can word the morning report, but it never decides anything and never writes the numbers.
+The rules are plain code: the same situation always gets the same decision. [OpenServ](https://docs.openserv.ai) writes the morning report in plain words when `SERV_API_KEY` is set. It never decides anything and never writes the numbers.
 
 ## Contracts on Base Sepolia
 
@@ -105,6 +105,7 @@ FORK=1 bun run contracts:test   # also opens and closes a position on a fork of 
 | `contracts/test` | Unit, fuzz, hostile-agent invariant and fork tests |
 | `lib/night/rules.ts` | The five rules |
 | `worker` | The agent: reads, decides, checks, sends and records |
+| `app/api/agent/run` | Runs the agent once on the live site, for the scheduler only |
 | `worker/policy.ts` | Last check before the agent signs anything |
 | `app`, `components`, `lib` | Next.js app |
 

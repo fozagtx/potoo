@@ -3,10 +3,11 @@ import type { Report } from "../lib/night/log"
 import { templateText } from "../lib/night/words"
 
 type Fetch = (url: string, init: RequestInit) => Promise<Response>
-type Env = { BANKR_API_KEY?: string; ANTHROPIC_API_KEY?: string }
+type Env = { SERV_API_KEY?: string; BANKR_API_KEY?: string; ANTHROPIC_API_KEY?: string }
 
-/** Both services accept the same request. Bankr's gateway comes first when its key is set. */
+/** All three accept the same request. OpenServ comes first (docs.openserv.ai/serv-reasoning/api), then Bankr's gateway. */
 function provider(env: Env) {
+  if (env.SERV_API_KEY) return { url: "https://inference-api.openserv.ai/v1/messages", key: env.SERV_API_KEY, model: "claude-sonnet-5.5", name: "OpenServ SERV Reasoning API" }
   if (env.BANKR_API_KEY) return { url: "https://llm.bankr.bot/v1/messages", key: env.BANKR_API_KEY, model: "claude-sonnet-5.5", name: "Bankr LLM Gateway" }
   if (env.ANTHROPIC_API_KEY) return { url: "https://api.anthropic.com/v1/messages", key: env.ANTHROPIC_API_KEY, model: "claude-sonnet-5-5", name: "Anthropic API" }
   return null
