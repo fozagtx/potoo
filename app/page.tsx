@@ -13,7 +13,7 @@ const rules = [
 ]
 
 const limits = [
-  { title: "You set the limits", body: "Pick the stock, the most it may use, how wide it may go, and how far price may drift." },
+  { title: "You set the limits", body: "Choose the most it may use, how wide it may go, and how far price may drift. It starts with Alphabet." },
   { title: "Only you can withdraw", body: "The agent can open, close and collect. It has no way to send your funds elsewhere." },
   { title: "You get a report", body: "Every move is written down with its reason, ready by morning." },
 ]
@@ -27,7 +27,7 @@ export default async function Page() {
         <Hero quotes={quotes} />
         <section id="night" className="mx-auto w-full max-w-[1312px] scroll-mt-8 px-4 py-24 sm:px-6">
           <h2 className="text-5xl font-semibold sm:text-6xl">Five rules until morning</h2>
-          <p className="mt-6 max-w-xl text-[17px] text-muted">Price feeds freeze when Wall Street closes, but the pools keep trading.</p>
+          <p className="mt-6 max-w-xl text-[17px] text-muted">Price feeds freeze all weekend, but the pools keep trading. On weeknights the feed keeps moving, and Potoo follows it with a wider range.</p>
           <dl className="mt-12 divide-y divide-border border-t border-ink">
             {rules.map((r) => (
               <div key={r.when} className="grid gap-1 py-6 md:grid-cols-2 md:gap-10">

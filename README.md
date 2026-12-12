@@ -8,11 +8,11 @@ Built for the Agentic Stock Finance track of Base's Stocks Maxxing season.
 
 ## The problem
 
-Tokenized stocks trade all night, but their price feeds freeze when the market closes. If you provide liquidity, you are exposed until morning: the pool can drift far from the last known price while you sleep.
+Tokenized stocks trade around the clock, but Wall Street doesn't. On weeknights the price feed keeps updating, with gaps of several hours. At weekends it stops for about 50 hours while the pools keep trading. If you provide liquidity, the price can move away from your range while you sleep.
 
 ## How it works
 
-You open a vault, deposit a stock and USDC, and set the limits. The agent then follows five rules.
+You open a vault, deposit a stock and USDC, and set the limits. The first version supports one stock, Alphabet (GOOGLc). The agent then follows five rules.
 
 | When | What the agent does |
 |---|---|
@@ -41,7 +41,7 @@ Your limits are the most a position may be worth, the widest range, and how far 
 ## Limits to know
 
 - Providing liquidity can lose money, and the agent doesn't change that.
-- The drift limit blocks opening a position. Pulling out of an open one depends on the agent running.
+- The contract checks your limits when a position opens. Pulling out later because of drift depends on the agent running.
 - The contracts have not had an outside audit.
 - It is not available to people in the United States.
 

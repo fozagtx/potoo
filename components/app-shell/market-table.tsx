@@ -8,7 +8,7 @@ export function gapPercent(q: Quote) {
   return `${gap > 0 ? "+" : ""}${gap.toFixed(2)}%`
 }
 
-/** Pool price beside the frozen feed price, and the gap between them. */
+/** Pool price beside the feed price, and the gap between them. */
 export function MarketTable({ quotes }: { quotes: Quote[] | null }) {
   if (!quotes) return <p className="rounded-2xl border border-border bg-card p-6 text-muted">Prices can&apos;t be read right now. Try again in a minute.</p>
   return (
