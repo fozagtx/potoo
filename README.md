@@ -1,30 +1,47 @@
 # Potoo
 
-An agent that looks after your tokenized stock liquidity while Wall Street is closed, inside limits you set. Named after a bird that stays awake all night.
+Potoo pulls your money out of a stock trading pool when the price goes wrong, even at 3am on a Sunday.
 
-Built for the Agentic Stock Finance track of Base's Stocks Maxxing season.
+## An example
 
-> **Status:** in progress. The vault contracts and the agent are written and tested, and the agent has completed a full run on a local copy of Base Sepolia. The vault, report and replay pages are still being built, and nothing is deployed to Base Sepolia yet.
+1. On Friday you put $1,000 into a trading pool for Alphabet (Google) stock. Other people trade against your money and you earn a small fee each time.
+2. The stock market closes for the weekend, but the pool stays open.
+3. On Sunday at 3am, bad news comes out. Traders start selling Alphabet into the pool, and your money is buying it from them at a price that keeps getting worse.
+4. You are asleep. **Potoo isn't.** It checks every five minutes, sees that the pool is now too far from the last official price, and takes your money out.
+5. On Monday you read what happened. Potoo goes back in when the market opens.
 
-## The problem
+## What you control
 
-Tokenized stocks trade around the clock, but Wall Street doesn't. On weeknights the price feed keeps updating, with gaps of several hours. At weekends it stops for about 50 hours while the pools keep trading. If you provide liquidity, the price can move away from your range while you sleep.
+- **How much** Potoo may use, for example $1,000.
+- **How far** the pool may be from the official price before Potoo pulls out, for example 1.5%.
+- **Your money.** It sits in a vault only you can withdraw from. Potoo can move it into the pool and back, and nowhere else.
 
-## How it works
+## Is this real money?
 
-You open a vault, deposit a stock and USDC, and set the limits. The first version supports one stock, Alphabet (GOOGLc). The agent then follows five rules.
+Not yet. Potoo runs on Base Sepolia, a test network where the money is free and worth nothing. It uses real Alphabet prices, copied from the live market. The first version supports Alphabet only.
 
-| When | What the agent does |
+## The five rules
+
+| When | What Potoo does |
 |---|---|
-| The market is open | Keeps a tight range around the feed price |
-| The market is closed | Widens the range as the hours pass |
-| Price drifts past your limit | Pulls out and holds the tokens |
-| A split or dividend is pending | Pulls out and opens nothing new |
-| Just before the open | Re-centres for the morning |
+| The stock market is open | Keeps your money working close to the current price |
+| The stock market is closed | Gives the price more room, because surprises are harder to see coming |
+| The pool is further from the official price than your limit | Takes your money out and waits for the next market open |
+| A stock split or dividend is coming | Takes your money out and stays out |
+| Just before the market opens | Gets back in position for the day |
 
-The rules are plain code: the same inputs always give the same decision. If a range is closed because of drift, the agent stays out until the next market open.
+The rules are plain code: the same situation always gets the same decision. An AI model can word the morning report, but it never decides anything and never writes the numbers.
 
-In the morning you get a report of every move and the reason for it. A language model may write the wording if a key is set, but never the numbers. Without a key, the report uses fixed sentences.
+## Contracts on Base Sepolia
+
+| Contract | Address |
+|---|---|
+| Creates your vault | [0x7480D6b62dFEf861BEc3E597E5dA050E81ceb619](https://sepolia.basescan.org/address/0x7480D6b62dFEf861BEc3E597E5dA050E81ceb619) |
+| Trading pool | [0x16D51fB6a1562a735d4038CAB3a878533381f367](https://sepolia.basescan.org/address/0x16D51fB6a1562a735d4038CAB3a878533381f367) |
+
+The rest of the addresses are in [deployments/84532.json](deployments/84532.json).
+
+Built for the Agentic Stock Finance track of Base's Stocks Maxxing contest.
 
 ## What the agent can and can't do
 
@@ -42,8 +59,8 @@ Your limits are the most a position may be worth, the widest range, and how far 
 
 ## Limits to know
 
-- Providing liquidity can lose money, and the agent doesn't change that.
-- The contract checks your limits when a position opens. Pulling out later because of drift depends on the agent running.
+- You can still lose money in a trading pool. Potoo lowers one risk, it doesn't remove it.
+- If Potoo's server is down, it can't pull your money out. You can always do that yourself.
 - The contracts have not had an outside audit.
 - It is not available to people in the United States.
 
@@ -75,14 +92,6 @@ bun run test                    # rules, agent and report
 set -a; . ./.env; set +a
 bun run contracts:test          # unit, fuzz and invariant tests
 FORK=1 bun run contracts:test   # also opens and closes a position on a fork of Base mainnet
-```
-
-The agent needs the deployed contracts, `KEEPER_PRIVATE_KEY`, `AGENT_PRIVATE_KEY` and a Postgres `DATABASE_URL`:
-
-```sh
-bun run db:migrate
-bun run worker          # checks every five minutes
-bun run worker --once   # checks once
 ```
 
 ## Code

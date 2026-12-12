@@ -8,7 +8,7 @@ import "./globals.css"
 const inter = Inter({ variable: "--font-inter", subsets: ["latin"] })
 const funnel = Funnel_Display({ variable: "--font-funnel", subsets: ["latin"], weight: "600" })
 
-export const metadata: Metadata = { title: "Potoo: awake while the market sleeps", description: "An agent that watches your tokenized stock liquidity overnight, inside limits you set." }
+export const metadata: Metadata = { title: "Potoo: awake while the market sleeps", description: "Watches your money in a stock trading pool day and night, and takes it out if the price moves too far." }
 
 export default function RootLayout({ children }: { children: React.ReactNode }) {
   return (

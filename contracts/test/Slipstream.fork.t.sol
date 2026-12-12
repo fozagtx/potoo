@@ -11,7 +11,7 @@ import {IPool} from "../src/interfaces/IPool.sol";
 import {IPositionManager} from "../src/interfaces/IPositionManager.sol";
 
 /// @dev The real Aerodrome pool, the real GOOGLc token and the real Chainlink feed, on a fork of Base mainnet.
-/// Run with: FORK=1 forge test --match-contract SlipstreamFork
+/// Needs BASE_RPC_URL from ../.env. Run with: FORK=1 forge test --match-contract SlipstreamFork
 contract SlipstreamForkTest is Test {
     IPool constant POOL = IPool(0xB1987CAD1682841b4b641d50E520777eC5Ab5542);
     IPositionManager constant MANAGER = IPositionManager(0xe1f8cd9AC4e4A65F54f38a5CdAfCA44f6dD68b53);

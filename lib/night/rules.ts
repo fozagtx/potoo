@@ -66,7 +66,7 @@ export function decide(input: RuleInput): Decision {
   }
   const hours = (now - lastClose(now)) / 3600
   const step = CLOSED_HALF.find((s) => hours >= s.hours)!
-  return place(input, state, feedPrice, step.half, `The market has been closed for ${Math.floor(hours)}h, so the range is wider around the latest feed price.`)
+  return place(input, state, feedPrice, step.half, `The market ${hours < 1 ? "has just closed" : `closed ${Math.floor(hours)}h ago`}, so the range is wider around the latest feed price.`)
 }
 
 /** Pick the range for a state, and only move when the one we have no longer fits it. */

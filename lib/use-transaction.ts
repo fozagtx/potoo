@@ -36,6 +36,11 @@ export function useTransaction() {
     let hash: Hash | undefined
     try {
       setState({ status: "checking" })
+      // Wallets word this error differently, so check it here.
+      if ((await client.getBalance({ address })) === 0n) {
+        setState({ status: "failed", message: "You need a little test ETH to pay for the transaction." })
+        return
+      }
       const { spender, approvals = [] } = action
       const missing: Approval[] = []
       for (const approval of approvals) {

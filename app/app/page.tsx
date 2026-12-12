@@ -1,6 +1,7 @@
 import type { Metadata } from "next"
 
 import { MarketTable } from "@/components/app-shell/market-table"
+import { VaultStatus } from "@/components/night/vault-status"
 import { WalletCard } from "@/components/wallet/wallet-card"
 import { getQuotes } from "@/lib/stocks"
 
@@ -15,8 +16,7 @@ export default async function Dashboard() {
         <section aria-labelledby="vault">
           <h2 id="vault" className="mb-3 text-xl font-semibold tracking-tight">Your vault</h2>
           <WalletCard reason="Connect a wallet to open a vault and set the agent's limits.">
-            <p className="font-medium">No vault yet</p>
-            <p className="mt-1 text-[15px] text-muted">The vault contract isn&apos;t on Base Sepolia yet. You can open one when it is.</p>
+            <VaultStatus />
           </WalletCard>
         </section>
         <section aria-labelledby="gaps">

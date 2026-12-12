@@ -1,0 +1,9 @@
+.env
+.env.*
+.git
+.next
+node_modules
+contracts
+.data
+*.tsbuildinfo
+deployments/local.json

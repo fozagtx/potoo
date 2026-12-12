@@ -5,17 +5,17 @@ import { Nav } from "@/components/landing/nav"
 import { getQuotes } from "@/lib/stocks"
 
 const rules = [
-  { when: "Market open", then: "Keep a tight range around the feed price." },
-  { when: "Market closed", then: "Widen the range as the hours pass." },
-  { when: "Price drifts past your limit", then: "Pull out and hold the tokens." },
-  { when: "Split or dividend pending", then: "Pull out and open nothing new." },
-  { when: "Just before the open", then: "Re-centre for the morning." },
+  { when: "Market open", then: "Keep your money working close to the current price." },
+  { when: "Market closed", then: "Give the price more room." },
+  { when: "Price moves past your limit", then: "Take your money out and wait for the next open." },
+  { when: "Split or dividend coming", then: "Take your money out and stay out." },
+  { when: "Just before the open", then: "Get back in position for the day." },
 ]
 
 const limits = [
-  { title: "You set the limits", body: "Choose the most it may use, how wide it may go, and how far price may drift. It starts with Alphabet." },
-  { title: "Only you can withdraw", body: "The agent can open, close and collect. It has no way to send your funds elsewhere." },
-  { title: "You get a report", body: "Every move is written down with its reason, ready by morning." },
+  { title: "You set the limits", body: "Choose how much Potoo may use, and how far the pool may be from the official price. It starts with one stock, Alphabet." },
+  { title: "Only you can withdraw", body: "Potoo can put your money in the pool and take it out. It can't send it anywhere else." },
+  { title: "You get a report", body: "In the morning, read what it did and why." },
 ]
 
 export default async function Page() {
@@ -27,7 +27,7 @@ export default async function Page() {
         <Hero quotes={quotes} />
         <section id="night" className="mx-auto w-full max-w-[1312px] scroll-mt-8 px-4 py-24 sm:px-6">
           <h2 className="text-5xl font-semibold sm:text-6xl">Five rules until morning</h2>
-          <p className="mt-6 max-w-xl text-[17px] text-muted">Price feeds freeze all weekend, but the pools keep trading. On weeknights the feed keeps moving, and Potoo follows it with a wider range.</p>
+          <p className="mt-6 max-w-xl text-[17px] text-muted">Stock trading pools never close, but you have to sleep. Potoo checks the price every five minutes and follows the same five rules each time.</p>
           <dl className="mt-12 divide-y divide-border border-t border-ink">
             {rules.map((r) => (
               <div key={r.when} className="grid gap-1 py-6 md:grid-cols-2 md:gap-10">
@@ -51,7 +51,7 @@ export default async function Page() {
       </main>
       <footer className="mx-auto flex w-full max-w-[1312px] flex-wrap items-center justify-between gap-4 border-t border-border px-4 py-8 text-sm text-muted sm:px-6">
         <Wordmark className="text-xl text-ink" />
-        <p>Runs on Base Sepolia. Not available to people in the United States. Providing liquidity can lose money.</p>
+        <p>Runs on Base Sepolia. Not available to people in the United States. You can lose money in a trading pool.</p>
       </footer>
     </MotionRoot>
   )
