@@ -105,8 +105,7 @@ abstract contract UniswapFixture is Test {
 
     /// @dev sqrtPriceX96 for a dollar price with 8 decimals.
     function sqrtAt(uint256 price) internal view returns (uint160) {
-        uint256 ratioX192 =
-            stockIsToken0 ? Math.mulDiv(price, 1 << 192, 1e10) : Math.mulDiv(1e10, 1 << 192, price);
+        uint256 ratioX192 = stockIsToken0 ? Math.mulDiv(price, 1 << 192, 1e10) : Math.mulDiv(1e10, 1 << 192, price);
         return uint160(Math.sqrt(ratioX192));
     }
 

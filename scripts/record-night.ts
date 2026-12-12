@@ -32,7 +32,7 @@ async function patient<T>(fn: () => Promise<T>): Promise<T> {
 
 async function blockAt(timestamp: number) {
   const latest = await patient(() => client.getBlock())
-  let lo = latest.number - 2_000_000n // Base makes about five blocks a second
+  let lo = latest.number - 4_000_000n // Base makes about five blocks a second
   let hi = latest.number
   while (hi - lo > 1n) {
     const mid = (lo + hi) / 2n

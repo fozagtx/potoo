@@ -54,3 +54,7 @@ next-env.d.ts
 # rehearsal and dry-run records; real addresses live in deployments/
 /contracts/broadcast/
 /AGENTS.md
+
+# local rehearsals and development log
+/deployments/local.json
+/.data/

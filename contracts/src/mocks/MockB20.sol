@@ -20,9 +20,7 @@ contract MockB20 is TestToken {
     error TransfersPaused();
     error BadMultiplier();
 
-    constructor(string memory name_, string memory symbol_, address keeper)
-        TestToken(name_, symbol_, 8, 4e8, keeper)
-    {}
+    constructor(string memory name_, string memory symbol_, address keeper) TestToken(name_, symbol_, 8, 4e8, keeper) {}
 
     function uiMultiplier() public view returns (uint256) {
         return block.timestamp >= effectiveAt ? _newMultiplier : _multiplier;

@@ -22,20 +22,21 @@ contract NightVaultUniswap is NightVault {
         override
         returns (uint256 id, uint256 amount0, uint256 amount1)
     {
-        (id,, amount0, amount1) = IUniswapMint(address(positionManager)).mint(
-            IUniswapMint.MintParams({
-                token0: token0,
-                token1: token1,
-                fee: fee,
-                tickLower: p.tickLower,
-                tickUpper: p.tickUpper,
-                amount0Desired: p.amount0Desired,
-                amount1Desired: p.amount1Desired,
-                amount0Min: p.amount0Min,
-                amount1Min: p.amount1Min,
-                recipient: address(this),
-                deadline: p.deadline
-            })
-        );
+        (id,, amount0, amount1) = IUniswapMint(address(positionManager))
+            .mint(
+                IUniswapMint.MintParams({
+                    token0: token0,
+                    token1: token1,
+                    fee: fee,
+                    tickLower: p.tickLower,
+                    tickUpper: p.tickUpper,
+                    amount0Desired: p.amount0Desired,
+                    amount1Desired: p.amount1Desired,
+                    amount0Min: p.amount0Min,
+                    amount1Min: p.amount1Min,
+                    recipient: address(this),
+                    deadline: p.deadline
+                })
+            );
     }
 }

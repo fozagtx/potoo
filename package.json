@@ -7,11 +7,12 @@
     "build": "next build",
     "start": "next start",
     "lint": "eslint",
-    "test": "bun test ./lib",
+    "test": "bun test ./lib ./worker",
     "contracts:test": "cd contracts && forge test",
     "db:generate": "drizzle-kit generate",
     "db:migrate": "drizzle-kit migrate",
-    "worker": "bun worker/index.ts"
+    "worker": "bun worker/index.ts",
+    "record": "bun scripts/record-night.ts"
   },
   "dependencies": {
     "@base-ui/react": "^1.9.0",

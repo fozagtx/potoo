@@ -4,7 +4,7 @@ An agent that looks after your tokenized stock liquidity while Wall Street is cl
 
 Built for the Agentic Stock Finance track of Base's Stocks Maxxing season.
 
-> **Status:** in progress. The vault contracts are written and tested. The agent's rules, its nightly loop, the morning report and the deployment to Base Sepolia are still being built.
+> **Status:** in progress. The vault contracts and the agent are written and tested, and the agent has completed a full run on a local copy of Base Sepolia. The vault, report and replay pages are still being built, and nothing is deployed to Base Sepolia yet.
 
 ## The problem
 
@@ -22,7 +22,9 @@ You open a vault, deposit a stock and USDC, and set the limits. The first versio
 | A split or dividend is pending | Pulls out and opens nothing new |
 | Just before the open | Re-centres for the morning |
 
-In the morning you get a report of every move and the reason for it.
+The rules are plain code: the same inputs always give the same decision. If a range is closed because of drift, the agent stays out until the next market open.
+
+In the morning you get a report of every move and the reason for it. A language model may write the wording if a key is set, but never the numbers. Without a key, the report uses fixed sentences.
 
 ## What the agent can and can't do
 
@@ -69,9 +71,18 @@ bun run dev
 Open http://localhost:3002. The app runs without any keys.
 
 ```sh
+bun run test                    # rules, agent and report
 set -a; . ./.env; set +a
 bun run contracts:test          # unit, fuzz and invariant tests
 FORK=1 bun run contracts:test   # also opens and closes a position on a fork of Base mainnet
+```
+
+The agent needs the deployed contracts, `KEEPER_PRIVATE_KEY`, `AGENT_PRIVATE_KEY` and a Postgres `DATABASE_URL`:
+
+```sh
+bun run db:migrate
+bun run worker          # checks every five minutes
+bun run worker --once   # checks once
 ```
 
 ## Code
@@ -81,6 +92,9 @@ FORK=1 bun run contracts:test   # also opens and closes a position on a fork of 
 | `contracts/src/NightVault.sol` | The vault: limits, positions, withdrawals |
 | `contracts/src/NightVaultFactory.sol` | Creates one vault per person |
 | `contracts/test` | Unit, fuzz, hostile-agent invariant and fork tests |
+| `lib/night/rules.ts` | The five rules |
+| `worker` | The agent: reads, decides, checks, sends and records |
+| `worker/policy.ts` | Last check before the agent signs anything |
 | `app`, `components`, `lib` | Next.js app |
 
 The interface components are adapted from [ChogQuest](https://github.com/fozagtx/ChogQuest), an earlier project of mine.

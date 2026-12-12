@@ -22,21 +22,22 @@ contract NightVaultSlipstream is NightVault {
         override
         returns (uint256 id, uint256 amount0, uint256 amount1)
     {
-        (id,, amount0, amount1) = ISlipstreamMint(address(positionManager)).mint(
-            ISlipstreamMint.MintParams({
-                token0: token0,
-                token1: token1,
-                tickSpacing: tickSpacing,
-                tickLower: p.tickLower,
-                tickUpper: p.tickUpper,
-                amount0Desired: p.amount0Desired,
-                amount1Desired: p.amount1Desired,
-                amount0Min: p.amount0Min,
-                amount1Min: p.amount1Min,
-                recipient: address(this),
-                deadline: p.deadline,
-                sqrtPriceX96: 0 // only used to create a pool; this one already exists
-            })
-        );
+        (id,, amount0, amount1) = ISlipstreamMint(address(positionManager))
+            .mint(
+                ISlipstreamMint.MintParams({
+                    token0: token0,
+                    token1: token1,
+                    tickSpacing: tickSpacing,
+                    tickLower: p.tickLower,
+                    tickUpper: p.tickUpper,
+                    amount0Desired: p.amount0Desired,
+                    amount1Desired: p.amount1Desired,
+                    amount0Min: p.amount0Min,
+                    amount1Min: p.amount1Min,
+                    recipient: address(this),
+                    deadline: p.deadline,
+                    sqrtPriceX96: 0 // only used to create a pool; this one already exists
+                })
+            );
     }
 }

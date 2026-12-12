@@ -229,8 +229,8 @@ abstract contract NightVaultTest is UniswapFixture {
         uint256 stockBefore = stock.balanceOf(address(vault));
         vm.prank(agent);
         try vault.open(p) {
-            uint256 used = usdcBefore - usdc.balanceOf(address(vault))
-                + (stockBefore - stock.balanceOf(address(vault))) * PRICE / 1e10;
+            uint256 used = usdcBefore - usdc.balanceOf(address(vault)) + (stockBefore - stock.balanceOf(address(vault)))
+                * PRICE / 1e10;
             assertLe(used, l.capUsdc);
             assertLe(p.tickUpper - p.tickLower, l.maxWidth);
         } catch {}
