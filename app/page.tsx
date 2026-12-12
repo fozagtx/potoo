@@ -92,7 +92,7 @@ export default async function Page() {
               <SharedTooltipAvatars items={STOCKS.map((s) => ({ name: s.name, image: `/stocks/${s.symbol}.png` }))} />
             </BentoCard>
             <BentoCard title="Built with" className="lg:col-span-2">
-              <StackedLogos pairs={[["OpenServ", "Foundry"], ["Base", "ConnectKit"], ["Chainlink", "viem"], ["Uniswap", "Aerodrome"]]} />
+              <StackedLogos pairs={[["OpenServ", "Foundry"], ["Base", "Privy"], ["Chainlink", "viem"], ["Uniswap", "Aerodrome"]]} />
             </BentoCard>
           </Bento>
         </Section>

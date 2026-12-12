@@ -12,6 +12,8 @@ const REASONS: Record<string, string> = {
 
 /** One plain sentence for anything that can go wrong while sending a transaction. */
 export function txErrorMessage(error: unknown): string {
+  // Privy throws plain errors, for example when its window is closed.
+  if (!(error instanceof BaseError) && /reject|exited|cancel|denied/i.test(String((error as Error)?.message))) return "You cancelled the request."
   if (!(error instanceof BaseError)) return "Something went wrong. Nothing more was sent."
   if (error.walk((e) => e instanceof UserRejectedRequestError || (e as { code?: number }).code === 4001)) return "You rejected the request in your wallet."
 

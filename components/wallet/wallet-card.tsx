@@ -5,11 +5,14 @@ import { formatEther } from "viem"
 import { useAccount, useBalance } from "wagmi"
 import { baseSepolia } from "wagmi/chains"
 
+import { dataSuffix } from "@/lib/attribution"
+import { useSendCall } from "@/lib/use-send-call"
 import { WalletGate } from "@/components/wallet/wallet-gate"
 
 /** The connected wallet, its gas balance, and whatever the app adds below. */
 export function WalletCard({ reason, children }: { reason: string; children?: React.ReactNode }) {
   const { address } = useAccount()
+  const { freeGas } = useSendCall(dataSuffix)
   const balance = useBalance({ address, chainId: baseSepolia.id })
   const eth = balance.data ? Number(formatEther(balance.data.value)) : undefined
   return (
@@ -19,7 +22,8 @@ export function WalletCard({ reason, children }: { reason: string; children?: Re
         <p className="mt-1 font-display text-4xl font-semibold tracking-tight tabular-nums">
           {eth !== undefined ? `${eth.toFixed(4)} ETH` : balance.isError ? "Can't be read" : "Loading"}
         </p>
-        {eth === 0 && <p className="mt-2 text-[15px] text-muted">You need a little test ETH to pay for transactions.</p>}
+        {freeGas && <p className="mt-2 text-[15px] text-muted">We pay your transaction fees.</p>}
+        {eth === 0 && !freeGas && <p className="mt-2 text-[15px] text-muted">You need a little test ETH to pay for transactions.</p>}
         <a
           href={`${baseSepolia.blockExplorers.default.url}/address/${address}`}
           target="_blank"

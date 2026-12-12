@@ -15,7 +15,7 @@ export default async function Dashboard() {
       <div className="mt-10 grid items-start gap-6 lg:grid-cols-[380px_1fr]">
         <section aria-labelledby="vault">
           <h2 id="vault" className="mb-3 text-xl font-semibold tracking-tight">Your vault</h2>
-          <WalletCard reason="Connect a wallet to open a vault and set the agent's limits.">
+          <WalletCard reason="Sign in to open a vault and set the agent's limits.">
             <VaultStatus />
           </WalletCard>
         </section>

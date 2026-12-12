@@ -10,7 +10,7 @@ import { useVault } from "@/lib/use-vault"
 
 export function VaultPanel() {
   return (
-    <ActionGate reason="Connect a wallet to open a vault and set the agent's limits.">
+    <ActionGate reason="Sign in to open a vault and set the agent's limits.">
       <Vault />
     </ActionGate>
   )

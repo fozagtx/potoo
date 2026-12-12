@@ -15,7 +15,7 @@ import { useNow } from "@/lib/use-vault"
 
 export function Faucet() {
   return (
-      <ActionGate reason="Connect a wallet to claim test tokens.">
+      <ActionGate reason="Sign in to claim test tokens.">
         <div className="grid gap-6 md:grid-cols-2">
           <ClaimCard token={contracts?.stock ?? zeroAddress} name="Test Alphabet" unit={1e8} />
           <ClaimCard token={contracts?.usdc ?? zeroAddress} name="Test USDC" unit={1e6} />

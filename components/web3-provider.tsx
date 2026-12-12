@@ -1,48 +1,38 @@
 "use client"
 
+import { PrivyProvider } from "@privy-io/react-auth"
+import { WagmiProvider } from "@privy-io/wagmi"
 import { QueryClient, QueryClientProvider } from "@tanstack/react-query"
-import { ConnectKitProvider } from "connectkit"
 import { useState } from "react"
-import { WagmiProvider } from "wagmi"
 import { baseSepolia } from "wagmi/chains"
 
+import { APP_NAME } from "@/components/app-shell/nav-items"
+import { Mark } from "@/components/brand/mark"
 import { wagmiConfig } from "@/lib/wagmi"
 
-const theme = {
-  "--ck-font-family": "var(--font-inter), sans-serif",
-  "--ck-border-radius": "16px",
-  "--ck-overlay-background": "rgba(0, 0, 0, 0.36)",
-  "--ck-body-background": "#FFFFFF",
-  "--ck-body-color": "#111110",
-  "--ck-body-color-muted": "#5E5B54",
-  "--ck-body-action-color": "#5E5B54",
-  "--ck-body-background-secondary": "#F4F3EF",
-  "--ck-body-background-tertiary": "#F4F3EF",
-  "--ck-modal-box-shadow": "0 40px 80px -30px rgba(40, 30, 0, 0.28)",
-  "--ck-primary-button-background": "#F4F3EF",
-  "--ck-primary-button-hover-background": "#E4E1D9",
-  "--ck-primary-button-color": "#111110",
-  "--ck-primary-button-border-radius": "999px",
-  "--ck-primary-button-font-weight": "500",
-  "--ck-secondary-button-background": "#111110",
-  "--ck-secondary-button-hover-background": "#33322F",
-  "--ck-secondary-button-color": "#FFFFFF",
-  "--ck-secondary-button-border-radius": "999px",
-  "--ck-focus-color": "#111110",
-  "--ck-spinner-color": "#FFC81E",
-  "--ck-tooltip-background": "#111110",
-  "--ck-tooltip-color": "#FFFFFF",
-}
-
+/** Sign in with email, Google or a wallet. Anyone without a wallet gets one when they sign in. */
 export function Web3Provider({ children }: { children: React.ReactNode }) {
   const [queryClient] = useState(() => new QueryClient())
   return (
-    <WagmiProvider config={wagmiConfig}>
+    <PrivyProvider
+      appId={process.env.NEXT_PUBLIC_PRIVY_APP_ID!}
+      config={{
+        appearance: {
+          theme: "light",
+          accentColor: "#111110",
+          logo: <Mark className="mx-auto size-14" />,
+          landingHeader: `Sign in to ${APP_NAME}`,
+          showWalletLoginFirst: false,
+        },
+        loginMethods: ["email", "google", "wallet"],
+        embeddedWallets: { ethereum: { createOnLogin: "users-without-wallets" } },
+        defaultChain: baseSepolia,
+        supportedChains: [baseSepolia],
+      }}
+    >
       <QueryClientProvider client={queryClient}>
-        <ConnectKitProvider mode="light" customTheme={theme} options={{ initialChainId: baseSepolia.id, enforceSupportedChains: false, hideBalance: true }}>
-          {children}
-        </ConnectKitProvider>
+        <WagmiProvider config={wagmiConfig}>{children}</WagmiProvider>
       </QueryClientProvider>
-    </WagmiProvider>
+    </PrivyProvider>
   )
 }
