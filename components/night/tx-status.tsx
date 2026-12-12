@@ -1,3 +1,4 @@
+import { Cheer } from "@/components/fx/cheer"
 import { explorer } from "@/lib/contracts"
 import type { TxState } from "@/lib/use-transaction"
 
@@ -12,7 +13,7 @@ export function TxStatus({ state, done }: { state: TxState; done: string }) {
       {state.status === "checking" && "Checking."}
       {state.status === "signing" && `${state.label}: confirm in your wallet${state.steps > 1 ? ` (step ${state.step} of ${state.steps})` : ""}.`}
       {state.status === "pending" && `${state.label}: waiting for Base Sepolia.`}
-      {state.status === "done" && <span className="text-ink">{done} <TxLink hash={state.hash} /></span>}
+      {state.status === "done" && <span className="text-ink"><Cheer />{done} <TxLink hash={state.hash} /></span>}
       {state.status === "failed" && <span className="text-red">{state.message} {state.hash && <TxLink hash={state.hash} />}</span>}
     </div>
   )

@@ -18,9 +18,9 @@ export function WalletCard({ reason, children }: { reason: string; children?: Re
   return (
     <WalletGate reason={reason}>
       <div className="rounded-2xl border border-border bg-card p-6">
-        <p className="text-sm text-muted">Gas on Base Sepolia</p>
+        <p className="text-sm text-muted">{freeGas ? "Your wallet" : "Gas on Base Sepolia"}</p>
         <p className="mt-1 font-display text-4xl font-semibold tracking-tight tabular-nums">
-          {eth !== undefined ? `${eth.toFixed(4)} ETH` : balance.isError ? "Can't be read" : "Loading"}
+          {freeGas && address ? `${address.slice(0, 6)}…${address.slice(-4)}` : eth !== undefined ? `${eth.toFixed(4)} ETH` : balance.isError ? "Can't be read" : "Loading"}
         </p>
         {freeGas && <p className="mt-2 text-[15px] text-muted">We pay your transaction fees.</p>}
         {eth === 0 && !freeGas && <p className="mt-2 text-[15px] text-muted">You need a little test ETH to pay for transactions.</p>}

@@ -8,6 +8,7 @@ import { baseSepolia } from "wagmi/chains"
 
 import { APP_NAME } from "@/components/app-shell/nav-items"
 import { Mark } from "@/components/brand/mark"
+import { AfterSignIn } from "@/components/onboarding/after-sign-in"
 import { wagmiConfig } from "@/lib/wagmi"
 
 /** Sign in with email. Everyone gets a wallet when they first sign in. */
@@ -30,7 +31,10 @@ export function Web3Provider({ children }: { children: React.ReactNode }) {
       }}
     >
       <QueryClientProvider client={queryClient}>
-        <WagmiProvider config={wagmiConfig}>{children}</WagmiProvider>
+        <WagmiProvider config={wagmiConfig}>
+          <AfterSignIn />
+          {children}
+        </WagmiProvider>
       </QueryClientProvider>
     </PrivyProvider>
   )

@@ -3,6 +3,7 @@ import type { Metadata } from "next"
 import { MarketTable } from "@/components/app-shell/market-table"
 import { StockNewsList } from "@/components/app-shell/stock-news"
 import { VaultStatus } from "@/components/night/vault-status"
+import { GetStarted } from "@/components/onboarding/get-started"
 import { WalletCard } from "@/components/wallet/wallet-card"
 import { getQuotes } from "@/lib/stocks"
 import { getStockNews } from "@/lib/stocks-api"
@@ -14,6 +15,7 @@ export default async function Dashboard() {
   return (
     <>
       <h1 className="text-5xl font-semibold sm:text-6xl">Tonight</h1>
+      <GetStarted />
       <div className="mt-10 grid items-start gap-6 lg:grid-cols-[380px_1fr]">
         <section aria-labelledby="vault">
           <h2 id="vault" className="mb-3 text-xl font-semibold tracking-tight">Your vault</h2>

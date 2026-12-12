@@ -9,4 +9,4 @@ export function proxy(request: NextRequest) {
   }
 }
 
-export const config = { matcher: ["/app", "/app/:path*"] }
+export const config = { matcher: ["/app", "/app/:path*", "/welcome"] }

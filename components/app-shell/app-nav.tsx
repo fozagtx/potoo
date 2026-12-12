@@ -6,20 +6,27 @@ import { usePathname } from "next/navigation"
 import { navItems } from "@/components/app-shell/nav-items"
 import { cn } from "@/lib/utils"
 
-export function AppNav() {
+/** The menu: a list in the sidebar, or a bar along the bottom on phones. */
+export function AppNav({ bar = false }: { bar?: boolean }) {
   const path = usePathname()
   return (
-    <nav aria-label="App" className="flex gap-1 overflow-x-auto max-md:order-last max-md:w-full">
-      {navItems.map((n) => {
-        const active = path === n.href
+    <nav aria-label="App" className={bar ? "flex" : "flex flex-col gap-1"}>
+      {navItems.map(({ href, label, short, icon: Icon }) => {
+        const active = path === href
         return (
           <Link
-            key={n.href}
-            href={n.href}
+            key={href}
+            href={href}
             aria-current={active ? "page" : undefined}
-            className={cn("flex min-h-11 items-center rounded-full px-4 text-[15px] font-medium whitespace-nowrap", active ? "bg-tile text-ink" : "text-muted hover:text-ink")}
+            className={cn(
+              "flex items-center font-medium transition-colors",
+              bar ? "min-h-14 min-w-0 flex-1 flex-col justify-center gap-1 text-[11px]" : "min-h-12 gap-3 rounded-2xl px-4 text-[16px]",
+              active ? "text-ink" : "text-muted hover:text-ink",
+              !bar && (active ? "bg-main" : "hover:bg-tile"),
+            )}
           >
-            {n.label}
+            <span className={cn(bar && "rounded-full px-3 py-0.5", bar && active && "bg-main")}><Icon className="size-5 shrink-0" aria-hidden="true" /></span>
+            {bar ? short : label}
           </Link>
         )
       })}

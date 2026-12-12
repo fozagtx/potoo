@@ -20,9 +20,9 @@ export function Faucet() {
           <ClaimCard token={contracts?.stock ?? zeroAddress} name="Test Alphabet" unit={1e8} />
           <ClaimCard token={contracts?.usdc ?? zeroAddress} name="Test USDC" unit={1e6} />
         </div>
-        <p className="mt-4 text-[15px] text-muted">
+        {process.env.NEXT_PUBLIC_PRIVY_SPONSOR_GAS !== "true" && <p className="mt-4 text-[15px] text-muted">
           You also need a little test ETH for gas. <a href="https://docs.base.org/base-chain/network-information/network-faucets" target="_blank" rel="noreferrer" className="font-medium text-ink underline underline-offset-4">Base lists free faucets here.</a>
-        </p>
+        </p>}
       </ActionGate>
   )
 }
