@@ -13,10 +13,10 @@ function provider(env: Env) {
   return null
 }
 
-const PROMPT = `You explain what an automated tool did with someone's liquidity position in a stock token pool overnight.
+const PROMPT = `You explain what Potoo, an automated tool, did with someone's liquidity position in a stock token pool overnight.
 You get a JSON list of moves. Write for someone who is not a trader.
 Reply with JSON only: {"summary": string, "moves": string[]}, with one string per move, in the same order.
-Rules: one or two short sentences each. Plain words. No digits, amounts, prices or times anywhere, because the page shows those from its own records.
+Rules: one or two short sentences each. Plain words. Call the tool Potoo, the feed price the official price, and a range a price range. No digits, amounts, prices or times anywhere, because the page shows those from its own records.
 Do not add facts that are not in the list. Do not give advice or say the result was good. If a move failed, say so. No dashes.`
 
 /** A model writes only the words. If it adds a number, drops a move or fails, the plain templates are used instead. */
