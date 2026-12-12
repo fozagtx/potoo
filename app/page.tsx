@@ -2,6 +2,7 @@ import { ArrowLeftRight, Check, Clock, FileText, LogOut, MessageSquareText, Moon
 import Link from "next/link"
 
 import { Wordmark } from "@/components/brand/mark"
+import { AgentShow } from "@/components/landing/agent-show"
 import { Bento, BentoCard, Section } from "@/components/landing/bento"
 import { BuiltWith } from "@/components/landing/built-with"
 import { Closing } from "@/components/landing/closing"
@@ -12,7 +13,9 @@ import { buttonVariants } from "@/components/ui/button"
 import { HighlightGrid } from "@/components/ui/highlight-grid"
 import { SharedTooltipAvatars } from "@/components/ui/shared-tooltip-avatars"
 import { ThreeCards, type Card } from "@/components/ui/three-cards"
+import { weekendShow } from "@/lib/night/show"
 import { getQuotes, STOCKS } from "@/lib/stocks"
+import { getStockNews } from "@/lib/stocks-api"
 
 const cards: Card[] = [
   {
@@ -32,21 +35,20 @@ const cards: Card[] = [
   },
 ]
 
-// From the recording in data/night-2026-12-07.json with the default limits. /app/replay plays the same night.
-const weekend = [
-  { when: "Friday, 4:00 pm", what: "The stock market closes. Potoo covers a wider range of prices.", price: "$285.61" },
-  { when: "Friday, 6:10 pm", what: "The pool drops well below the official $282.32. Potoo takes your money out.", price: "$277.89" },
-  { when: "Saturday and Sunday", what: "The market is shut. Your money waits outside the pool.", price: "Out" },
-  { when: "Monday, 9:30 am", what: "The market opens. Potoo puts your money back to work.", price: "$290.45" },
-]
-
 export default async function Page() {
-  const quotes = await getQuotes()
+  const [quotes, news] = await Promise.all([getQuotes(), getStockNews()])
+  const dividends = news?.filter((n) => n.dividend)
   return (
     <MotionRoot>
-      <Nav links={[{ href: "#night", label: "How it works" }, { href: "#limits", label: "Your money" }]} />
+      <Nav links={[{ href: "#watch", label: "Watch it work" }, { href: "#night", label: "How it works" }, { href: "#limits", label: "Your money" }]} />
       <main>
         <Hero quotes={quotes} />
+        <Section id="watch" title="Watch Potoo work a weekend">
+          <AgentShow {...weekendShow()} />
+          <Link href="/app/replay" className={buttonVariants({ variant: "neutral", className: "mt-6" })}>
+            Replay it with your own limits
+          </Link>
+        </Section>
         <Section id="night" title="It runs itself, day and night">
           <ThreeCards cards={cards} />
         </Section>
@@ -68,31 +70,21 @@ export default async function Page() {
                 ]}
               />
             </BentoCard>
-            <BentoCard title="What it would have done on a real weekend" className="lg:row-span-2">
-              <ol className="flex flex-1 flex-col justify-evenly divide-y divide-border border-y border-border">
-                {weekend.map((w) => (
-                  <li key={w.when} className="py-4">
-                    <p className="flex items-baseline justify-between gap-4 font-medium">
-                      {w.when} <span className="tabular-nums">{w.price}</span>
-                    </p>
-                    <p className="mt-1 text-[15px] text-muted">{w.what}</p>
-                  </li>
-                ))}
-              </ol>
-              <div>
-                <p className="text-sm text-muted">Real Alphabet prices from 4 to 7 December. This is a replay, not a trade Potoo made.</p>
-                <Link href="/app/replay" className={buttonVariants({ variant: "neutral", className: "mt-5" })}>
-                  Replay the weekend
-                </Link>
-              </div>
-            </BentoCard>
             <BentoCard tone="yellow" title="Only you can withdraw" body="Potoo can put your money in the pool and take it out. It can't send it anywhere else." />
             <BentoCard title="The one catch" body="You can still lose money in a trading pool. And if Potoo goes offline, it can't pull your money out, but you can." />
             <BentoCard title="Watches four, trades one" body="You see live prices for all four stocks. Potoo trades Alphabet first.">
               <SharedTooltipAvatars items={STOCKS.map((s) => ({ name: s.name, image: `/stocks/${s.symbol}.png` }))} />
             </BentoCard>
-            <BentoCard title="Built with" className="lg:col-span-2">
-              <BuiltWith tools={["Base", "OpenServ", "Privy", "Chainlink", "Uniswap", "Aerodrome", "Foundry", "viem"]} />
+            <BentoCard title="Dividends on the way" body="A dividend changes the price. Potoo takes your money out before that happens.">
+              {dividends && (
+                <ul className="flex flex-wrap gap-2">
+                  {dividends.map((d) => <li key={d.symbol} className="rounded-full bg-main px-4 py-2 font-medium">{d.name}</li>)}
+                  {dividends.length === 0 && <li className="text-muted">None announced right now.</li>}
+                </ul>
+              )}
+            </BentoCard>
+            <BentoCard title="Built with" className="lg:col-span-3">
+              <BuiltWith tools={["Base", "Stocks API", "OpenServ", "Privy", "Chainlink", "Uniswap", "Aerodrome", "viem"]} />
             </BentoCard>
           </Bento>
         </Section>
