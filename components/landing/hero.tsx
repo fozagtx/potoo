@@ -17,7 +17,7 @@ const stickers: StickerDef[] = [
 
 export function Hero({ quotes }: { quotes: Quote[] | null }) {
   return (
-    <HeroFrame title={["Awake while", "markets sleep"]} lede="Earn from stock trading pools without staying up. When the price goes wrong at 3am, Potoo pulls your money out." stickers={stickers} stage={<MarketTable quotes={quotes} />}>
+    <HeroFrame title={["Earn on stocks", "while you sleep"]} lede="Potoo puts your money where people trade stock tokens, so you earn a cut of each trade. If the price goes wrong at 3am, it pulls your money out." stickers={stickers} stage={<MarketTable quotes={quotes} />}>
       <Link href="/app" className={buttonVariants({ size: "lg" })}>
         Try it free
       </Link>

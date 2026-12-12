@@ -1,6 +1,6 @@
 # Potoo
 
-Potoo pulls your money out of a stock trading pool when the price goes wrong, even at 3am on a Sunday.
+Potoo helps you earn on stocks while you sleep. It puts your money where people trade stock tokens, so you earn a cut of each trade. If the price goes wrong, even at 3am on a Sunday, it pulls your money out.
 
 **Try it:** https://getpotoo.vercel.app
 
@@ -27,7 +27,7 @@ Not yet. Potoo runs on Base Sepolia, a test network where the money is free and 
 | When | What Potoo does |
 |---|---|
 | The stock market is open | Keeps your money working close to the current price |
-| The stock market is closed | Gives the price more room, because surprises are harder to see coming |
+| The stock market is closed | Covers a wider range of prices, because they can jump |
 | The pool is further from the official price than your limit | Takes your money out and waits for the next market open |
 | A stock split or dividend is coming | Takes your money out and stays out |
 | Just before the market opens | Gets back in position for the day |

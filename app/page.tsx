@@ -10,16 +10,16 @@ import { buttonVariants } from "@/components/ui/button"
 import { getQuotes } from "@/lib/stocks"
 
 const rules = [
-  { when: "Market open", then: "Keep your money working close to the current price." },
-  { when: "Market closed", then: "Give the price more room." },
+  { when: "Market open", then: "Stay close to the current price, where you earn the most." },
+  { when: "Market closed", then: "Cover a wider range of prices, because they can jump." },
   { when: "Price moves past your limit", then: "Take your money out and wait for the next open." },
-  { when: "Split or dividend coming", then: "Take your money out and stay out." },
-  { when: "Just before the open", then: "Get back in position for the day." },
+  { when: "Split or dividend coming", then: "Take your money out, because the price is about to change." },
+  { when: "Just before the open", then: "Move back to the current price, ready for the day." },
 ]
 
 // From the recording in data/night-2026-12-07.json with the default limits. /app/replay plays the same night.
 const weekend = [
-  { label: "Friday, 4:00 pm", text: "The stock market closes. Potoo gives the price more room.", value: "$285.61" },
+  { label: "Friday, 4:00 pm", text: "The stock market closes. Potoo covers a wider range of prices.", value: "$285.61" },
   { label: "Friday, 6:10 pm", text: "The pool drops well below the official $282.32. Potoo takes your money out.", value: "$277.89" },
   { label: "Saturday and Sunday", text: "The market is shut. Your money waits outside the pool.", value: "Out" },
   { label: "Monday, 9:30 am", text: "The market opens. Potoo puts your money back to work.", value: "$290.45" },
@@ -39,8 +39,8 @@ export default async function Page() {
       <main>
         <Hero quotes={quotes} />
         <section id="night" className="mx-auto w-full max-w-[1312px] scroll-mt-8 px-4 py-24 sm:px-6">
-          <h2 className="text-5xl font-semibold sm:text-6xl">You sleep. It checks every five minutes.</h2>
-          <p className="mt-6 max-w-xl text-[17px] text-muted">Trading pools stay open all night and all weekend. Potoo follows the same five rules every time it looks.</p>
+          <h2 className="text-5xl font-semibold sm:text-6xl">It runs itself, day and night</h2>
+          <p className="mt-6 max-w-xl text-[17px] text-muted">Potoo checks the price every five minutes and follows five simple rules. There is nothing for you to do.</p>
           <dl className="mt-12 divide-y divide-border border-t border-ink">
             {rules.map((r) => (
               <div key={r.when} className="grid gap-1 py-6 md:grid-cols-2 md:gap-10">
@@ -71,7 +71,7 @@ export default async function Page() {
             ))}
           </dl>
         </section>
-        <Closing title="Go to sleep. Potoo is up." body="It runs on a test network with free test money, so you can try a night without risking a cent." />
+        <Closing title="See what it does tonight" body="Potoo is on a test network with free test money. Put some in, go to bed and read the report in the morning." />
       </main>
       <footer className="mx-auto flex w-full max-w-[1312px] flex-wrap items-center justify-between gap-4 border-t border-border px-4 py-8 text-sm text-muted sm:px-6">
         <Wordmark className="text-xl text-ink" />
