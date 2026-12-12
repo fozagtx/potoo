@@ -3,6 +3,7 @@ import Link from "next/link"
 
 import { Wordmark } from "@/components/brand/mark"
 import { Bento, BentoCard, Section } from "@/components/landing/bento"
+import { BuiltWith } from "@/components/landing/built-with"
 import { Closing } from "@/components/landing/closing"
 import { Hero } from "@/components/landing/hero"
 import { MotionRoot } from "@/components/landing/motion-root"
@@ -10,7 +11,6 @@ import { Nav } from "@/components/landing/nav"
 import { buttonVariants } from "@/components/ui/button"
 import { HighlightGrid } from "@/components/ui/highlight-grid"
 import { SharedTooltipAvatars } from "@/components/ui/shared-tooltip-avatars"
-import { StackedLogos } from "@/components/ui/stacked-logos"
 import { ThreeCards, type Card } from "@/components/ui/three-cards"
 import { getQuotes, STOCKS } from "@/lib/stocks"
 
@@ -92,7 +92,7 @@ export default async function Page() {
               <SharedTooltipAvatars items={STOCKS.map((s) => ({ name: s.name, image: `/stocks/${s.symbol}.png` }))} />
             </BentoCard>
             <BentoCard title="Built with" className="lg:col-span-2">
-              <StackedLogos pairs={[["OpenServ", "Foundry"], ["Base", "Privy"], ["Chainlink", "viem"], ["Uniswap", "Aerodrome"]]} />
+              <BuiltWith tools={["Base", "OpenServ", "Privy", "Chainlink", "Uniswap", "Aerodrome", "Foundry", "viem"]} />
             </BentoCard>
           </Bento>
         </Section>
